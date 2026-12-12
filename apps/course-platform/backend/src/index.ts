@@ -8,6 +8,7 @@
 import cors from "cors";
 import express from "express";
 import { randomUUID } from "node:crypto";
+import { fileURLToPath } from "node:url";
 import { getDb, persist } from "./store.js";
 import type { Account, Assignment, ClassGroup, Course, CourseStatus, Lesson, Log, Role, Submission } from "./types.js";
 
@@ -15,6 +16,14 @@ const app = express();
 const port = Number(process.env.PORT || 4103);
 app.use(cors());
 app.use(express.json());
+
+/**
+ * 本地课程视频路由。
+ * backend/media 是指向本机视频目录的 junction（不提交到 Git）；
+ * express.static 默认支持 Range 请求，<video> 可以正常拖动进度。
+ */
+const mediaDir = fileURLToPath(new URL("../media/", import.meta.url));
+app.use("/media", express.static(mediaDir, { maxAge: "1h" }));
 
 const sessions = new Map<string, string>();
 

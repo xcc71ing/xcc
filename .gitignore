@@ -8,5 +8,6 @@ work/
 *.tsbuildinfo
 .DS_Store
 **/data/*.json
+apps/course-platform/backend/media/
 
 logs-*.txt
