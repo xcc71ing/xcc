@@ -1,3 +1,7 @@
+/**
+ * 竞赛平台 JSON 持久化。
+ * 读写 data/db.json；队伍、提交与评分均在同一份快照中保持一致。
+ */
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";

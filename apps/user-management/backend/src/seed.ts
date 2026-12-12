@@ -1,3 +1,8 @@
+/**
+ * 用户与权限中心演示种子。
+ * 包含 20 个账号、3 所学校、六类授权身份、核验记录与操作日志；
+ * 数据只用于验收演示，不代表真实教务名册。
+ */
 import { randomUUID } from "node:crypto";
 import type {
   ApprovalRequest,

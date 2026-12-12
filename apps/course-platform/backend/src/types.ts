@@ -1,3 +1,8 @@
+/**
+ * 课程平台领域模型。
+ * 课程 → 章节 → 课时；班级负责学生入班关系；作业与提交分开保存；
+ * 视频只保存 URL，不保存或代理二进制内容。
+ */
 export type Role = "admin" | "teacher" | "student";
 
 export type Account = {

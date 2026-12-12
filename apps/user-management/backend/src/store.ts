@@ -1,3 +1,8 @@
+/**
+ * 轻量 JSON 持久化。
+ * 同步读取 data/db.json，写操作串行化后整体落盘，避免并发互相覆盖。
+ * 单实例演示可用；生产环境应替换为数据库与事务。
+ */
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";

@@ -1,3 +1,8 @@
+/**
+ * 竞赛平台演示种子。
+ * 包含 4 场赛事、5 支队伍、题库与试卷；决赛默认 0 队，
+ * 用于现场演示“晋级生成决赛队伍”。
+ */
 import type { Account, Competition, Database, Grade, Question, Team, Track } from "./types.js";
 
 const PASSWORD = "123456";

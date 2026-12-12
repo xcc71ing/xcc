@@ -1,3 +1,7 @@
+/**
+ * 课程平台 JSON 持久化。
+ * 同步读取 data/db.json；课程、班级、提交与日志共用一份快照。
+ */
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { writeFile } from "node:fs/promises";
 import path from "node:path";
