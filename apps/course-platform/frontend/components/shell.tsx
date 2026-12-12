@@ -90,7 +90,7 @@ export function AppShell({ title, subtitle, actions, children }: { title: string
             教
           </span>
           <div className="leading-tight">
-            <p className="text-[13px] font-semibold">兰智数加 · 教育平台</p>
+            <p className="text-[13px] font-semibold">大模型教育平台</p>
             <p className="text-[11px] text-white/45">课程 · 班级 · 作业</p>
           </div>
         </div>
@@ -147,7 +147,7 @@ export function AppShell({ title, subtitle, actions, children }: { title: string
           <div className="flex flex-wrap items-start justify-between gap-3 px-5 py-3.5 lg:px-8">
             <div>
               <div className="flex items-center gap-1.5 text-[11px] text-[#98a2b3]">
-                <span>课程平台</span>
+                <span>大模型教育平台</span>
                 <ChevronRight className="h-3 w-3" />
                 <span className="text-[#667085]">{title}</span>
               </div>
