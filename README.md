@@ -1,7 +1,8 @@
 # 教育平台与多模态实验室
 
-本仓库分别提供三个教育业务系统和一个多模态模型实验台：
+本仓库提供统一门户，以及门户后面的三个教育业务系统和一个多模态模型实验台：
 
+- 统一门户：`apps/unified-portal`
 - 用户管理系统：`apps/user-management`
 - 竞赛平台：`apps/competition-platform`
 - 课程平台：`apps/course-platform`
@@ -11,8 +12,22 @@
 
 ## 启动
 
+启动全部模块和统一门户：
+
 ```powershell
 npm install
+npm run dev:all
+```
+
+只启动统一门户：
+
+```powershell
+npm run dev:portal
+```
+
+也可以分别启动各业务模块：
+
+```powershell
 npm run dev:user
 ```
 
@@ -28,12 +43,15 @@ npm run dev:multimodal
 
 | 系统 | 前端 | 后端 |
 | --- | --- | --- |
+| 统一门户 | http://127.0.0.1:3000 | 集成入口 |
 | 用户管理 | http://127.0.0.1:3101 | http://127.0.0.1:4101 |
 | 竞赛平台 | http://127.0.0.1:3102 | http://127.0.0.1:4102 |
 | 课程平台 | http://127.0.0.1:3103 | http://127.0.0.1:4103 |
 | 多模态实验台 | http://127.0.0.1:8787 | 同一 Node.js 服务 |
 
 ## 评审重点
+
+- 统一门户：顶部导航连接四个业务模块，首页提供平台入口、服务状态与能力概览。
 
 - 用户管理：五类用户、账号状态、学校身份、六类授权身份及资格核验。
 - 竞赛平台：超级管理员、校管理员、指导老师、专家、学生的差异化视图和操作边界。
@@ -45,7 +63,13 @@ npm run dev:multimodal
 
 ## 界面预览
 
+![统一门户](outputs/previews/unified-portal.png)
+
+![统一门户课堂平台](outputs/previews/unified-portal-course.png)
+
 ![用户管理](outputs/previews/user-management.png)
+
+统一门户地址：http://127.0.0.1:3000
 
 ![竞赛平台](outputs/previews/competition-platform.png)
 

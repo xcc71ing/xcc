@@ -48,3 +48,11 @@ select {
   background-size: 26px 26px;
 }
 
+.is-embedded .module-header {
+  display: none;
+}
+
+.is-embedded .module-content {
+  min-height: 100vh;
+}
+

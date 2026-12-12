@@ -123,6 +123,10 @@ const elements = {
 initialize();
 
 async function initialize() {
+  // 统一门户通过 iframe 嵌入时隐藏模块自身的顶栏，避免出现双层导航。
+  if (new URLSearchParams(window.location.search).get("embedded") === "1") {
+    document.body.classList.add("embedded-module");
+  }
   bindNavigation();
   bindChat();
   bindSettings();

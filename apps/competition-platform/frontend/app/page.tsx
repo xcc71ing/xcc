@@ -93,6 +93,7 @@ export default function Page() {
   const [query, setQuery] = useState("");
   const [reviewTarget, setReviewTarget] = useState<Team | null>(null);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [embedded, setEmbedded] = useState(false);
 
   async function load(nextRole = role) {
     // 每次切换演示身份都带 x-demo-role 重新请求，验证后端权限过滤是否生效。
@@ -105,6 +106,7 @@ export default function Page() {
 
   useEffect(() => {
     load().catch(() => setNotice("后端未启动，请运行 npm run dev:competition"));
+    setEmbedded(new URLSearchParams(window.location.search).get("embedded") === "1");
   }, [role]);
 
   async function moderate(team: Team, decision: "approve" | "reject") {
@@ -150,8 +152,8 @@ export default function Page() {
   const canModerate = role === "super_admin" || role === "school_admin";
 
   return (
-    <main className="flex min-h-screen bg-[#0b1220]">
-      <aside className="hidden w-[244px] shrink-0 flex-col border-r border-white/[0.07] bg-[#0e1727] xl:flex">
+    <main className={`flex min-h-screen bg-[#0b1220] ${embedded ? "is-embedded" : ""}`}>
+      <aside className="module-sidebar hidden w-[244px] shrink-0 flex-col border-r border-white/[0.07] bg-[#0e1727] xl:flex">
         <div className="flex h-[82px] items-center gap-3 border-b border-white/[0.07] px-5">
           <div className="relative grid h-10 w-10 place-items-center rounded-[13px] bg-gradient-to-br from-[#fdb022] to-[#f25b27] text-[#151b27] shadow-lg shadow-orange-950/30">
             <Swords size={21} strokeWidth={2.3} />
@@ -184,7 +186,7 @@ export default function Page() {
       </aside>
 
       <section className="min-w-0 flex-1">
-        <header className="sticky top-0 z-20 flex h-[82px] items-center justify-between border-b border-white/[0.07] bg-[#0b1220]/85 px-4 backdrop-blur-xl md:px-7">
+        <header className="module-header sticky top-0 z-20 flex h-[82px] items-center justify-between border-b border-white/[0.07] bg-[#0b1220]/85 px-4 backdrop-blur-xl md:px-7">
           <div className="flex items-center gap-3">
             <button onClick={() => setMenuOpen(!menuOpen)} className="grid h-9 w-9 place-items-center rounded-xl border border-white/10 text-white/60 xl:hidden"><Menu size={18} /></button>
             <div><div className="text-[8px] font-semibold tracking-[0.18em] text-[#f8bb58]">COMPETITION CONTROL</div><h1 className="mt-1 text-lg font-semibold">赛事控制台</h1></div>
@@ -201,7 +203,7 @@ export default function Page() {
           </div>
         </header>
 
-        <div className="arena-grid min-h-[calc(100vh-82px)] p-4 md:p-7">
+        <div className="module-content arena-grid min-h-[calc(100vh-82px)] p-4 md:p-7">
           <div className="mx-auto max-w-[1500px]">
             <section className="relative overflow-hidden rounded-3xl border border-white/[0.07] bg-gradient-to-br from-[#17243b] via-[#121c2e] to-[#101827] p-6 glow-card md:p-8">
               <div className="absolute right-0 top-0 h-64 w-64 translate-x-20 -translate-y-24 rounded-full bg-[#f79009]/10 blur-3xl" />

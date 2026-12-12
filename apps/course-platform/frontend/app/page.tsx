@@ -72,6 +72,7 @@ export default function Page() {
   const [gradeTarget, setGradeTarget] = useState<Submission | null>(null);
   const [submitTarget, setSubmitTarget] = useState<Assignment | null>(null);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [embedded, setEmbedded] = useState(false);
 
   async function load(nextRole = role) {
     setLoading(true);
@@ -88,6 +89,7 @@ export default function Page() {
 
   useEffect(() => {
     load().catch(() => setNotice("后端未启动，请运行 npm run dev:course"));
+    setEmbedded(new URLSearchParams(window.location.search).get("embedded") === "1");
   }, [role]);
 
   // 课程、章节与作业都从同一个 dashboard 快照派生，避免多块组件显示不同状态。
@@ -137,8 +139,8 @@ export default function Page() {
 
   return (
     <main className="min-h-screen">
-      <div className="mx-auto flex min-h-screen max-w-[1760px]">
-        <aside className={`fixed inset-y-0 left-0 z-50 flex w-[250px] flex-col border-r border-[#dfe5dc] bg-[#f9f7f1]/95 backdrop-blur-xl transition-transform lg:static lg:translate-x-0 ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}>
+      <div className={`mx-auto flex min-h-screen max-w-[1760px] ${embedded ? "is-embedded" : ""}`}>
+        <aside className={`module-sidebar fixed inset-y-0 left-0 z-50 flex w-[250px] flex-col border-r border-[#dfe5dc] bg-[#f9f7f1]/95 backdrop-blur-xl transition-transform lg:static lg:translate-x-0 ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}`}>
           <div className="flex h-[86px] items-center gap-3 border-b border-[#e3e7df] px-5">
             <div className="grid h-10 w-10 place-items-center rounded-[14px] bg-[#173f35] text-[#f4d58c] shadow-lg shadow-emerald-950/15"><Leaf size={21} /></div>
             <div><div className="text-[16px] font-semibold tracking-tight">青禾课堂</div><div className="text-[8px] tracking-[0.2em] text-[#8a978f]">QINGHE LEARNING</div></div>
@@ -179,7 +181,7 @@ export default function Page() {
         </aside>
 
         <section className="min-w-0 flex-1">
-          <header className="flex h-[86px] items-center justify-between border-b border-[#dfe5dd] bg-[#fbfaf6]/80 px-4 backdrop-blur-xl md:px-7">
+          <header className="module-header flex h-[86px] items-center justify-between border-b border-[#dfe5dd] bg-[#fbfaf6]/80 px-4 backdrop-blur-xl md:px-7">
             <div className="flex items-center gap-3">
               <button onClick={() => setSidebarOpen(true)} className="grid h-9 w-9 place-items-center rounded-xl border border-[#dfe5dd] bg-white/70 text-[#617269] lg:hidden"><Menu size={18} /></button>
               <div><div className="text-[8px] font-semibold tracking-[0.16em] text-[#7c9488]">COURSE WORKSPACE</div><h1 className="mt-1 text-lg font-semibold tracking-tight text-[#283e36]">我的课程</h1></div>
@@ -191,7 +193,7 @@ export default function Page() {
             </div>
           </header>
 
-          <div className="paper-grid min-h-[calc(100vh-86px)] p-4 md:p-7">
+          <div className="module-content paper-grid min-h-[calc(100vh-86px)] p-4 md:p-7">
             <div className="mx-auto max-w-[1460px]">
               <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
                 <div><p className="text-[11px] text-[#687a71]">早上好，{data?.user.name}</p><h2 className="mt-1 text-2xl font-semibold tracking-[-0.035em] text-[#243b32]">今天也一起，把知识变成方法。</h2></div>

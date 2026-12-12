@@ -52,6 +52,15 @@ const mimeTypes = {
 
 const server = http.createServer(async (request, response) => {
   try {
+    // 统一门户运行在不同端口，需要读取只读健康状态；业务接口仍由各自后端处理。
+    response.setHeader("Access-Control-Allow-Origin", "*");
+    response.setHeader("Access-Control-Allow-Headers", "Content-Type");
+    response.setHeader("Access-Control-Allow-Methods", "GET,POST,PATCH,OPTIONS");
+    if (request.method === "OPTIONS") {
+      response.writeHead(204);
+      return response.end();
+    }
+
     const url = new URL(request.url || "/", `http://${request.headers.host || "localhost"}`);
 
     // 健康检查只返回服务是否已配置，不向前端暴露任何密钥内容。

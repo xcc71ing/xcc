@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  color: #1f2937;
+  background: #f4f6fa;
+  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+}
+
+button {
+  font: inherit;
+}
+
+.portal-grid {
+  background-image:
+    linear-gradient(rgba(22, 119, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(22, 119, 255, 0.025) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.portal-card {
+  box-shadow: 0 12px 32px rgba(31, 49, 79, 0.055);
+}
+

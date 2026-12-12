@@ -370,6 +370,15 @@ svg {
   display: none;
 }
 
+.embedded-module .topbar,
+.embedded-module .chat-view .empty-state > .hero-kicker {
+  display: none;
+}
+
+.embedded-module .work-area {
+  min-height: 100vh;
+}
+
 .work-area {
   display: flex;
   min-height: 0;

@@ -51,3 +51,11 @@ textarea {
   background-size: 24px 24px;
 }
 
+.is-embedded .module-header {
+  display: none;
+}
+
+.is-embedded .module-content {
+  min-height: 100vh;
+}
+

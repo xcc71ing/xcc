@@ -70,6 +70,7 @@ export default function Page() {
   const [showCreate, setShowCreate] = useState(false);
   const [notice, setNotice] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [embedded, setEmbedded] = useState(false);
 
   async function loadUsers(nextRole = role, nextStatus = status, nextQuery = query) {
     // 概览和列表并行请求，筛选变化时保持顶部统计与表格同步。
@@ -85,6 +86,7 @@ export default function Page() {
 
   useEffect(() => {
     loadUsers().catch(() => setNotice("后端未启动，请运行 npm run dev:user")).finally(() => setLoading(false));
+    setEmbedded(new URLSearchParams(window.location.search).get("embedded") === "1");
   }, []);
 
   useEffect(() => {
@@ -137,8 +139,8 @@ export default function Page() {
   }
 
   return (
-    <main className="flex min-h-screen">
-      <aside className="hidden w-[238px] shrink-0 flex-col bg-[#111827] text-white lg:flex">
+    <main className={`flex min-h-screen ${embedded ? "is-embedded" : ""}`}>
+      <aside className="module-sidebar hidden w-[238px] shrink-0 flex-col bg-[#111827] text-white lg:flex">
         <div className="flex h-[78px] items-center gap-3 border-b border-white/10 px-6">
           <div className="grid h-10 w-10 place-items-center rounded-[14px] bg-[#dbe5ff] text-[#294cc9] shadow-lg shadow-blue-950/30">
             <GraduationCap size={23} />
@@ -174,7 +176,7 @@ export default function Page() {
       </aside>
 
       <section className="min-w-0 flex-1">
-        <header className="flex h-[78px] items-center justify-between border-b border-[#e7eaf0] bg-white/75 px-5 backdrop-blur-xl md:px-8">
+        <header className="module-header flex h-[78px] items-center justify-between border-b border-[#e7eaf0] bg-white/75 px-5 backdrop-blur-xl md:px-8">
           <div>
             <div className="text-[10px] font-semibold tracking-[0.16em] text-[#71809b]">USER & ACCESS</div>
             <h1 className="mt-1 text-xl font-semibold tracking-tight">用户与权限管理</h1>
@@ -189,7 +191,7 @@ export default function Page() {
           </div>
         </header>
 
-        <div className="soft-grid min-h-[calc(100vh-78px)] p-4 md:p-7">
+        <div className={`module-content soft-grid min-h-[calc(100vh-78px)] p-4 md:p-7`}>
           <div className="mx-auto max-w-[1500px]">
             <div className="mb-6 flex flex-col justify-between gap-4 xl:flex-row xl:items-end">
               <div>
