@@ -1,3 +1,10 @@
+/**
+ * 用户与权限中心 HTTP 入口。
+ *
+ * 独立登录域：账号状态、学校身份与六类授权身份（grant）分层保存。
+ * 写操作统一经过 authenticate → 账号状态 → 授权身份 → 数据范围校验，
+ * 通过后落库并写入操作日志，避免“管理流程绕过业务边界”。
+ */
 import cors from "cors";
 import express from "express";
 import { randomUUID } from "node:crypto";

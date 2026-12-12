@@ -1,3 +1,10 @@
+/**
+ * 课程平台 HTTP 入口（独立登录域）。
+ *
+ * 主流程：课程与章节 → 班级入班 → 学习进度 → 作业提交与批阅
+ * → 资料按班级 / 个人分发 → 教学统计。
+ * 学生必须已入班才能记进度、交作业；教师只能批阅本人课程。
+ */
 import cors from "cors";
 import express from "express";
 import { randomUUID } from "node:crypto";

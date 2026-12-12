@@ -1,3 +1,10 @@
+/**
+ * 竞赛平台 HTTP 入口（独立登录域，不复用用户管理系统令牌）。
+ *
+ * 主流程：建队 → 本校校审 / 超管复核 → 邀请与队务 → 分题草稿与正式锁定
+ * → 专家“资格 + 赛事指派 + 队伍指派”评分 → 晋级生成决赛队伍 → 公示。
+ * 所有队伍相关写操作按当前队伍关系与赛事状态双重校验。
+ */
 import cors from "cors";
 import express from "express";
 import { randomUUID } from "node:crypto";
