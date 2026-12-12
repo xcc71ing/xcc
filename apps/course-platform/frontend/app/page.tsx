@@ -108,14 +108,15 @@ export default function DashboardPage() {
             flush
           >
             {data?.submissions.length ? (
-              <table className="w-full">
-                <thead className="bg-[#fafbfc]"><tr><Th>学生</Th><Th>作业</Th><Th>时间</Th></tr></thead>
+              <div className="overflow-x-auto">
+              <table className="w-full min-w-[560px]">
+                <thead className="bg-[#fafbfc]"><tr><Th>{user?.role === "student" ? "课程" : "学生"}</Th><Th>作业</Th><Th>时间</Th></tr></thead>
                 <tbody className="divide-y divide-[#f2f4f7]">
                   {data.submissions.map((item) => (
                     <tr key={item.id} className="hover:bg-[#fbfcfe]">
                       <Td>
-                        <p className="text-[12px] font-medium text-ink">{item.studentName}</p>
-                        <p className="text-[11px] text-[#98a2b3]">{item.courseTitle}</p>
+                        <p className="text-[12px] font-medium text-ink">{user?.role === "student" ? item.courseTitle : item.studentName}</p>
+                        <p className="text-[11px] text-[#98a2b3]">{user?.role === "student" ? "已提交 · 截止前可覆盖" : item.courseTitle}</p>
                       </Td>
                       <Td className="text-[12px]">{item.assignmentTitle}</Td>
                       <Td className="whitespace-nowrap text-[11px] text-[#98a2b3]">{fmtDateTime(item.createdAt)}</Td>
@@ -123,6 +124,7 @@ export default function DashboardPage() {
                   ))}
                 </tbody>
               </table>
+              </div>
             ) : (
               <Empty title="暂无待处理提交" desc="学生提交后会出现在这里。" icon={ClipboardCheck} />
             )}

@@ -163,7 +163,8 @@ app.get("/api/dashboard", (req, res) => {
   if (!auth) return;
   const db = getDb();
   const account = auth.account;
-  const courses = visibleCourses(db, account);
+  const visible = visibleCourses(db, account);
+  const courses = account.role === "student" ? visible.filter((course) => isEnrolled(db, account.id, course.id)) : visible;
   const enrolled = myClassIds(db, account);
   const submissions = submissionScope(db, account);
   const pendingGrade = submissions.filter((item) => item.status === "submitted");
@@ -203,7 +204,9 @@ app.get("/api/dashboard", (req, res) => {
       draft: courses.filter((course) => course.status === "draft").length,
       classes: account.role === "student" ? enrolled.length : db.courses.flatMap((course) => course.classes).filter((klass) => account.role === "admin" || klass.teacherId === account.id).length,
       students: account.role === "student" ? null : [...new Set(db.courses.filter((course) => account.role === "admin" || course.teacherId === account.id).flatMap((course) => course.classes.flatMap((klass) => klass.studentIds)))].length,
-      pendingGrade: pendingGrade.length,
+      pendingGrade: account.role === "student"
+        ? courses.flatMap((course) => course.assignments).filter((assignment) => !submissions.some((submission) => submission.assignmentId === assignment.id)).length
+        : pendingGrade.length,
       avgScore
     },
     courses: courses.map((course) => ({
