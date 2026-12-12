@@ -53,7 +53,7 @@ export default function LoginPage() {
               <div className="flex items-center gap-2.5">
                 <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-[#14b8a6] to-[#0f766e] font-bold">教</span>
                 <div>
-                  <p className="text-[14px] font-semibold">大模型教育平台</p>
+                  <p className="text-[14px] font-semibold">大模型教学平台</p>
                   <p className="text-[11px] text-white/45">课程 · 班级 · 作业</p>
                 </div>
               </div>
@@ -79,7 +79,7 @@ export default function LoginPage() {
 
           <div className="px-7 py-9 lg:px-9">
             <p className="text-[12px] font-medium tracking-wide text-[#98a2b3]">SIGN IN</p>
-            <h2 className="mt-1 text-[20px] font-semibold text-ink">登录大模型教育平台</h2>
+            <h2 className="mt-1 text-[20px] font-semibold text-ink">登录大模型教学平台</h2>
             <p className="mt-1 text-[12px] text-muted">演示账号统一密码 123456；学生需加入班级后才能学习</p>
 
             <form

@@ -198,7 +198,7 @@ export default function Page() {
               <GraduationCap size={20} />
             </span>
             <span>
-              <span className="block text-[17px] font-semibold tracking-[-0.02em] text-[#17233d]">兰智数加 · 教学平台</span>
+              <span className="block text-[17px] font-semibold tracking-[-0.02em] text-[#17233d]">大模型教学平台</span>
               <span className="mt-0.5 block text-[10px] text-[#8b97aa]">统一教学与模型入口</span>
             </span>
           </button>
