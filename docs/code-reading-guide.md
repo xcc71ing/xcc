@@ -44,11 +44,22 @@
 
 关键校验：学生必须已入班才能记进度、交作业；截止后提交返回 409；已批阅不可覆盖；教师只能批阅本人课程。
 
-## 统一门户与多模态实验台
+## 统一门户
 
-- `apps/unified-portal/frontend`：平台入口与模块健康检查；通过 `embedded=1` 隐藏模块重复顶栏。
-- `apps/multimodal-studio/server.mjs`：静态资源、聊天代理、上传与讯飞签名。
-- `apps/multimodal-studio/server/providers.mjs`：把请求整理为百炼兼容格式。
-- `apps/multimodal-studio/public/app.js`：模型体验界面、流式响应、语音录制与播放。
+目录：`apps/unified-portal/frontend`
 
-门户与实验台在本次重做中未改动，仍可独立启动。
+- `app/page.tsx`：五栏导航（大模型应用 / 大模型开发平台 / 课堂平台 / 竞赛报名系统 / 管理系统）。
+- 管理系统默认展示三张卡片，点击后在门户内嵌打开 `3101` 对应用户目录 / 权限矩阵页。
+- 大模型开发平台展示四个调试入口，点击后内嵌打开 `8787` 的 `view=text|voice|vision|omni`。
+- 课堂平台、竞赛报名系统直接 iframe 内嵌；四个服务健康接口每 15 秒检测一次。
+- 门户不持有业务会话，各模块仍使用独立登录令牌。
+
+## 多模态实验台
+
+目录：`apps/multimodal-studio`
+
+- `server.mjs`：静态资源、聊天代理、文件上传、讯飞临时签名，以及 OSS / 本地演示存储切换。
+- `server/providers.mjs`：把前端请求整理成百炼兼容格式；文件只有具备 OSS 或公网地址时才交给云端模型。
+- `server/signatures.mjs`：生成讯飞 WebSocket 签名和 OSS PUT / GET 签名，密钥只保存在服务端。
+- `public/app.js`：文本、语音、视觉与全模态切换，流式响应、语音录制与参数调试。
+- 支持 `?view=text|voice|vision|omni` 与 `?embedded=1`，供门户按视图内嵌。
