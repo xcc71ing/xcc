@@ -46,6 +46,7 @@ const seedUsers: UserRecord[] = [
   { id: "U-1014", name: "陆维", email: "lu.wei@platform.edu.cn", role: "expert", status: "active", school: "平台中心", department: "赛事评审组", schoolVerified: true, qualificationVerified: true, joinedAt: "2025-08-28", lastActive: "9 分钟前" }
 ];
 
+// 用户信息持久化在本地 JSON 中，便于原型重启后保留验收期间创建的账号。
 let users = await loadUsers();
 let audit = [
   { id: "A-3001", actor: "李若岚", action: "核验学生学校身份", target: "许安然", at: "09:42", tone: "green" },
@@ -56,6 +57,7 @@ let audit = [
 app.get("/api/health", (_req, res) => res.json({ ok: true, service: "user-management" }));
 
 app.get("/api/overview", (_req, res) => {
+  // 概览只在服务端聚合统计结果，避免前端逐条拉取全部用户后自行计算。
   const active = users.filter((user) => user.status === "active").length;
   const pending = users.filter((user) => user.status === "pending").length;
   const verified = users.filter((user) => user.schoolVerified && user.qualificationVerified).length;
@@ -115,6 +117,7 @@ app.patch("/api/users/:id", async (req, res) => {
   const user = users.find((item) => item.id === req.params.id);
   if (!user) return res.status(404).json({ error: "用户不存在" });
 
+  // 角色与状态使用白名单更新，避免客户端写入未定义的业务身份。
   const allowedRoles = roleValues;
   const allowedStatuses: UserStatus[] = ["active", "pending", "disabled"];
   if (req.body.role && allowedRoles.includes(req.body.role)) user.role = req.body.role;
@@ -131,6 +134,7 @@ app.patch("/api/users/:id", async (req, res) => {
 app.post("/api/users/:id/verify", async (req, res) => {
   const user = users.find((item) => item.id === req.params.id);
   if (!user) return res.status(404).json({ error: "用户不存在" });
+  // 学校身份与业务资格分开核验：学生只需学校核验，教师/专家还需业务资格。
   const scope = String(req.body?.scope || "all");
   if (scope === "school" || scope === "all") user.schoolVerified = true;
   if (scope === "qualification" || scope === "all") user.qualificationVerified = true;
@@ -164,6 +168,7 @@ app.listen(port, "127.0.0.1", () => console.log(`User management API: http://127
 const roleValues: UserRole[] = ["platform_admin", "school_admin", "teacher", "expert", "student"];
 
 async function loadUsers() {
+  // 首次启动时写入种子数据；data/ 已加入 .gitignore，不提交运行期账号。
   try {
     return JSON.parse(await readFile(dataFile, "utf8")) as UserRecord[];
   } catch {

@@ -144,6 +144,7 @@ let courses: Course[] = [
   }
 ];
 
+// 作业与提交使用独立记录，课程详情接口再按 courseId 聚合，便于后续接入数据库。
 let assignments: Assignment[] = [
   { id: "A-101", courseId: "COURSE-AI-01", title: "提示词实验报告", dueAt: "12 月 18 日 23:59", points: 100, submissionCount: 42, totalStudents: 48, status: "进行中", description: "对同一个任务设计三组提示词，比较参数变化与结果差异。" },
   { id: "A-102", courseId: "COURSE-AI-01", title: "RAG 课程助手方案", dueAt: "12 月 26 日 23:59", points: 100, submissionCount: 18, totalStudents: 48, status: "进行中", description: "完成知识库切分、召回与回答质量评估方案。" },
@@ -219,6 +220,7 @@ app.post("/api/courses/:id/lessons", (req, res) => {
   const course = courses.find((item) => item.id === req.params.id);
   if (!course) return res.status(404).json({ error: "课程不存在" });
   const title = String(req.body?.title || "").trim();
+  // 后端只保存视频 URL。视频二进制可由本地服务器、NAS、OSS 或 CDN 提供。
   const videoUrl = String(req.body?.videoUrl || "").trim();
   if (!title || !videoUrl) return res.status(400).json({ error: "章节标题和视频 URL 必填" });
   if (!course.modules.length) course.modules.push({ id: `M-${Date.now()}`, title: "课程章节", lessons: [] });
@@ -240,6 +242,7 @@ app.post("/api/assignments/:id/submissions", (req, res) => {
   if (!assignment) return res.status(404).json({ error: "作业不存在" });
   const fileName = String(req.body?.fileName || "").trim();
   if (!fileName) return res.status(400).json({ error: "请选择提交文件" });
+  // 原型只记录文件名和提交状态；生产实现应在此接入对象存储上传与校验。
   const submission: Submission = {
     id: `SUB-${randomUUID().slice(0, 6)}`,
     assignmentId: assignment.id,
@@ -259,6 +262,7 @@ app.patch("/api/submissions/:id/grade", (req, res) => {
   if (!submission) return res.status(404).json({ error: "提交记录不存在" });
   const score = Number(req.body?.score);
   if (!Number.isFinite(score) || score < 0 || score > 100) return res.status(400).json({ error: "分数须在 0 到 100 之间" });
+  // 批阅会同时更新分数、反馈和状态，确保列表筛选与详情保持一致。
   submission.score = score;
   submission.feedback = String(req.body?.feedback || "");
   submission.status = "已批阅";

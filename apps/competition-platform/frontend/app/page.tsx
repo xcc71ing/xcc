@@ -78,6 +78,7 @@ const roleOptions: Array<{ value: Role; label: string }> = [
   { value: "student", label: "学生队长" }
 ];
 
+// 前端状态标签只负责可读展示；真正的数据隔离在竞赛后端完成。
 const statusMap: Record<Team["status"], { label: string; className: string }> = {
   active: { label: "已通过", className: "bg-emerald-400/10 text-emerald-300 ring-emerald-300/20" },
   pending_school_review: { label: "待校审", className: "bg-amber-400/10 text-amber-300 ring-amber-300/20" },
@@ -94,6 +95,7 @@ export default function Page() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   async function load(nextRole = role) {
+    // 每次切换演示身份都带 x-demo-role 重新请求，验证后端权限过滤是否生效。
     setLoading(true);
     const response = await fetch(`${API}/api/dashboard`, { headers: { "x-demo-role": nextRole } });
     if (!response.ok) throw new Error("无法读取竞赛数据");

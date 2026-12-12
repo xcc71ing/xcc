@@ -1,12 +1,13 @@
-# 教育平台三端原型
+# 教育平台与多模态实验室
 
-本仓库按需求分别提供三个可独立运行、独立查看的前后端应用：
+本仓库分别提供三个教育业务系统和一个多模态模型实验台：
 
 - 用户管理系统：`apps/user-management`
 - 竞赛平台：`apps/competition-platform`
 - 课程平台：`apps/course-platform`
+- 多模态模型实验台：`apps/multimodal-studio`
 
-前端统一采用 Next.js、TypeScript、Tailwind CSS 与本地 shadcn 风格组件；后端采用 Express + TypeScript。三个系统暂不合并，共享的是设计语言和演示数据边界，不共享运行时。
+三个教育系统前端采用 Next.js、TypeScript、Tailwind CSS 与本地 shadcn 风格组件，后端采用 Express + TypeScript。多模态实验台使用 Node.js 内置 HTTP 服务，接入百炼、讯飞和阿里云 OSS。四个应用暂不合并，共享的是设计语言和演示数据边界，不共享运行时。
 
 ## 启动
 
@@ -20,6 +21,7 @@ npm run dev:user
 ```powershell
 npm run dev:competition
 npm run dev:course
+npm run dev:multimodal
 ```
 
 访问地址：
@@ -29,6 +31,7 @@ npm run dev:course
 | 用户管理 | http://127.0.0.1:3101 | http://127.0.0.1:4101 |
 | 竞赛平台 | http://127.0.0.1:3102 | http://127.0.0.1:4102 |
 | 课程平台 | http://127.0.0.1:3103 | http://127.0.0.1:4103 |
+| 多模态实验台 | http://127.0.0.1:8787 | 同一 Node.js 服务 |
 
 ## 评审重点
 
@@ -36,8 +39,9 @@ npm run dev:course
 - 竞赛平台：超级管理员、校管理员、指导老师、专家、学生的差异化视图和操作边界。
 - 课程平台：课程、章节、视频播放、作业提交与教师批阅。
 - 教学视频：前端只接收并播放 URL，支持本地文件地址或 OSS/CDN 地址。
+- 多模态实验台：文本、语音 ASR/TTS、视觉与全模态模型调试，适用于百炼、讯飞和 OSS 配置。
 
-当前版本使用内存演示数据，便于先确认业务边界和界面方向；三个模块确认后再决定数据层、认证域和导航是否合并。
+当前三个教育系统使用内存或本地 JSON 演示数据，便于先确认业务边界和界面方向。多模态实验台需要复制 `.env.example` 为 `.env` 后填写百炼、讯飞和 OSS 配置；`.env` 已被 Git 忽略，不会上传到 GitHub。
 
 ## 界面预览
 
@@ -46,5 +50,7 @@ npm run dev:course
 ![竞赛平台](outputs/previews/competition-platform.png)
 
 ![课程平台](outputs/previews/course-platform.png)
+
+![多模态实验台](apps/multimodal-studio/preview.png)
 
 

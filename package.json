@@ -10,7 +10,8 @@
     "dev:user": "concurrently -k -n USER-API,USER-WEB -c blue,cyan \"npm --workspace @platform/user-api run dev\" \"npm --workspace @platform/user-web run dev\"",
     "dev:competition": "concurrently -k -n COMP-API,COMP-WEB -c yellow,red \"npm --workspace @platform/competition-api run dev\" \"npm --workspace @platform/competition-web run dev\"",
     "dev:course": "concurrently -k -n COURSE-API,COURSE-WEB -c green,magenta \"npm --workspace @platform/course-api run dev\" \"npm --workspace @platform/course-web run dev\"",
-    "check": "npm run check --workspaces --if-present",
+    "dev:multimodal": "npm --prefix apps/multimodal-studio start",
+    "check": "npm run check --workspaces --if-present && npm --prefix apps/multimodal-studio run check",
     "build": "npm run build --workspaces --if-present"
   },
   "devDependencies": {

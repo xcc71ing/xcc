@@ -53,6 +53,7 @@ const roleLabels: Record<UserRole, string> = {
   student: "学生"
 };
 
+// 页面只保存后端返回的对象；身份标签仅用于展示，权限判断由 API 负责。
 const statusLabels: Record<UserStatus, string> = {
   active: "正常",
   pending: "待核验",
@@ -71,6 +72,7 @@ export default function Page() {
   const [submitting, setSubmitting] = useState(false);
 
   async function loadUsers(nextRole = role, nextStatus = status, nextQuery = query) {
+    // 概览和列表并行请求，筛选变化时保持顶部统计与表格同步。
     const params = new URLSearchParams({ role: nextRole, status: nextStatus, q: nextQuery });
     const [overviewResponse, usersResponse] = await Promise.all([
       fetch(`${API}/api/overview`),
@@ -92,6 +94,7 @@ export default function Page() {
   }, [query, role, status]);
 
   async function verifyUser(user: UserRecord) {
+    // 学校已核验的专家只补业务资格；其他用户一次完成学校与资格核验。
     const scope = user.schoolVerified && user.role === "expert" ? "qualification" : "all";
     const response = await fetch(`${API}/api/users/${user.id}/verify`, {
       method: "POST",

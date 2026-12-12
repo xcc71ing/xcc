@@ -89,6 +89,7 @@ const sessions: Record<Role, { name: string; school: string; title: string }> = 
   student: { name: "赵清禾", school: "启明大学", title: "学生队长" }
 };
 
+// 原型通过 x-demo-role 切换身份；生产环境应替换成认证令牌中的可信角色。
 app.get("/api/health", (_req, res) => res.json({ ok: true, service: "competition-platform" }));
 
 app.get("/api/session", (req, res) => {
@@ -98,6 +99,7 @@ app.get("/api/session", (req, res) => {
 
 app.get("/api/dashboard", (req, res) => {
   const role = getRole(req);
+  // 不同角色在查询阶段就过滤队伍，而不是只在前端隐藏无权数据。
   const visibleTeams = filterTeams(role);
   const session = sessions[role];
   const availableReviews = assignments
@@ -158,6 +160,7 @@ app.patch("/api/teams/:id/review", (req, res) => {
   if (!["super_admin", "school_admin"].includes(role)) return res.status(403).json({ error: "当前身份不能审核队伍" });
   const team = teams.find((item) => item.id === req.params.id);
   if (!team) return res.status(404).json({ error: "队伍不存在" });
+  // 校审同时校验角色和学校范围；平台管理员才允许跨校审核。
   if (role === "school_admin" && team.school !== sessions.school_admin.school) return res.status(403).json({ error: "校管理员只能审核本校队伍" });
   const decision = req.body?.decision;
   if (!["approve", "reject"].includes(decision)) return res.status(400).json({ error: "无效审核结果" });
@@ -184,6 +187,7 @@ app.post("/api/reviews", (req, res) => {
   const team = teams.find((item) => item.id === teamId);
   if (!team) return res.status(404).json({ error: "队伍不存在" });
   if (!team.submitted) return res.status(409).json({ error: "队伍尚未提交作品" });
+  // 专家评分必须同时满足专家资格和具体队伍指派，不能凭角色直接评任意队伍。
   if (role === "expert" && !assignments.some((item) => item.teamId === teamId && item.expertId === "E-1")) {
     return res.status(403).json({ error: "专家没有该队伍的评审指派" });
   }
@@ -226,6 +230,7 @@ function getRole(req: express.Request): Role {
 }
 
 function filterTeams(role: Role) {
+  // 这是竞赛权限的核心：按平台、学校、指导关系、队伍成员和专家指派五类范围过滤。
   const session = sessions[role];
   if (role === "super_admin") return teams;
   if (role === "school_admin") return teams.filter((team) => team.school === session.school);

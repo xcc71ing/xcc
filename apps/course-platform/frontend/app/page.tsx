@@ -90,6 +90,7 @@ export default function Page() {
     load().catch(() => setNotice("后端未启动，请运行 npm run dev:course"));
   }, [role]);
 
+  // 课程、章节与作业都从同一个 dashboard 快照派生，避免多块组件显示不同状态。
   const selectedCourse = data?.courses.find((course) => course.id === selectedCourseId) || data?.courses[0];
   const lessons = selectedCourse?.modules.flatMap((module) => module.lessons) || [];
   const selectedLesson = lessons.find((lesson) => lesson.id === selectedLessonId) || lessons[0];
@@ -107,6 +108,7 @@ export default function Page() {
     event.preventDefault();
     if (!submitTarget) return;
     const form = new FormData(event.currentTarget);
+    // 首版仅传递文件名用于流程验收，后续可替换为 OSS 上传后的对象 URL。
     const response = await fetch(`${API}/api/assignments/${submitTarget.id}/submissions`, {
       method: "POST",
       headers: { "Content-Type": "application/json", "x-demo-role": role },
@@ -218,6 +220,7 @@ export default function Page() {
                         <div className="p-5 md:p-6">
                           <div className="flex items-center justify-between"><div><div className="text-[8px] tracking-[0.14em] text-[#8a9890]">CURRENT LESSON</div><h3 className="mt-1 text-base font-semibold text-[#2c4139]">{selectedLesson?.title || "暂无章节"}</h3></div><span className="rounded-lg bg-[#edf4ef] px-2.5 py-1 text-[8px] text-[#5f7b6e]">{selectedLesson?.duration || 0} 分钟</span></div>
                           <div className="relative mt-4 overflow-hidden rounded-2xl bg-[#1f332c]">
+                            {/* 视频组件只消费后端返回的 URL，不在前端保存视频二进制。 */}
                             {selectedLesson ? (
                               <video key={selectedLesson.id} controls preload="metadata" poster="" className="aspect-video w-full bg-[#15231f]" src={selectedLesson.videoUrl}>
                                 当前浏览器不支持视频播放。

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101828">
+  <title>Mosaic 多模态实验台</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true">
+    <symbol id="icon-spark" viewBox="0 0 24 24">
+      <path d="M12 2.5l1.7 5.2a4.8 4.8 0 0 0 3.1 3.1l5.2 1.7-5.2 1.7a4.8 4.8 0 0 0-3.1 3.1L12 22.5l-1.7-5.2a4.8 4.8 0 0 0-3.1-3.1l-5.2-1.7 5.2-1.7a4.8 4.8 0 0 0 3.1-3.1L12 2.5z"/>
+    </symbol>
+    <symbol id="icon-text" viewBox="0 0 24 24">
+      <path d="M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/>
+      <path d="M7 8h10M7 12h7M7 16h5"/>
+    </symbol>
+    <symbol id="icon-audio" viewBox="0 0 24 24">
+      <path d="M4 14v-4M8 18V6M12 21V3M16 18V6M20 14v-4"/>
+    </symbol>
+    <symbol id="icon-eye" viewBox="0 0 24 24">
+      <path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6z"/>
+      <circle cx="12" cy="12" r="2.8"/>
+    </symbol>
+    <symbol id="icon-omni" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M12 2v4M12 18v4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M2 12h4M18 12h4M4.9 19.1l2.8-2.8M16.3 7.7l2.8-2.8"/>
+    </symbol>
+    <symbol id="icon-settings" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="3"/>
+      <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1z"/>
+    </symbol>
+    <symbol id="icon-chevron" viewBox="0 0 24 24">
+      <path d="M9 18l6-6-6-6"/>
+    </symbol>
+    <symbol id="icon-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14"/>
+    </symbol>
+    <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+      <path d="M12 19V5M6 11l6-6 6 6"/>
+    </symbol>
+    <symbol id="icon-paperclip" viewBox="0 0 24 24">
+      <path d="M8.5 12.5l6.7-6.7a4 4 0 0 1 5.7 5.7l-8.3 8.3a6 6 0 0 1-8.5-8.5l8.1-8.1"/>
+    </symbol>
+    <symbol id="icon-mic" viewBox="0 0 24 24">
+      <rect x="8.5" y="2.5" width="7" height="12" rx="3.5"/>
+      <path d="M5 11.5a7 7 0 0 0 14 0M12 18.5V22M8.5 22h7"/>
+    </symbol>
+    <symbol id="icon-play" viewBox="0 0 24 24">
+      <path d="M8 5.5l10 6.5-10 6.5z"/>
+    </symbol>
+    <symbol id="icon-pause" viewBox="0 0 24 24">
+      <path d="M8 5v14M16 5v14"/>
+    </symbol>
+    <symbol id="icon-download" viewBox="0 0 24 24">
+      <path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>
+    </symbol>
+    <symbol id="icon-upload" viewBox="0 0 24 24">
+      <path d="M12 16V4M7 9l5-5 5 5M4 20h16"/>
+    </symbol>
+    <symbol id="icon-trash" viewBox="0 0 24 24">
+      <path d="M4 7h16M9 7V4h6v3M7 7l1 14h8l1-14M10 11v6M14 11v6"/>
+    </symbol>
+    <symbol id="icon-check" viewBox="0 0 24 24">
+      <path d="M5 12.5l4.5 4.5L19 7.5"/>
+    </symbol>
+    <symbol id="icon-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M12 11v6M12 7.5v.1"/>
+    </symbol>
+    <symbol id="icon-copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="12" height="12" rx="2"/>
+      <path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/>
+    </symbol>
+    <symbol id="icon-refresh" viewBox="0 0 24 24">
+      <path d="M20 7v5h-5M4 17v-5h5"/>
+      <path d="M18.4 9A8 8 0 0 0 4.8 7M5.6 15A8 8 0 0 0 19.2 17"/>
+    </symbol>
+    <symbol id="icon-file" viewBox="0 0 24 24">
+      <path d="M6 2.5h8l4 4V21H6z"/>
+      <path d="M14 2.5v4h4"/>
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18"/>
+    </symbol>
+    <symbol id="icon-database" viewBox="0 0 24 24">
+      <ellipse cx="12" cy="5" rx="8" ry="3"/>
+      <path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>
+    </symbol>
+  </svg>
+
+  <div class="app-shell">
+    <aside class="rail">
+      <a class="brand-mark" href="/" aria-label="Mosaic 首页">
+        <svg><use href="#icon-spark"></use></svg>
+      </a>
+
+      <nav class="mode-nav" aria-label="模型类型">
+        <button class="nav-item is-active" data-view="text" title="文本模型">
+          <span class="nav-icon"><svg><use href="#icon-text"></use></svg></span>
+          <span>文本</span>
+        </button>
+        <button class="nav-item" data-view="voice" title="语音模型">
+          <span class="nav-icon"><svg><use href="#icon-audio"></use></svg></span>
+          <span>语音</span>
+        </button>
+        <button class="nav-item" data-view="vision" title="视觉模型">
+          <span class="nav-icon"><svg><use href="#icon-eye"></use></svg></span>
+          <span>视觉</span>
+        </button>
+        <button class="nav-item" data-view="omni" title="全模态模型">
+          <span class="nav-icon"><svg><use href="#icon-omni"></use></svg></span>
+          <span>全模态</span>
+        </button>
+      </nav>
+
+      <div class="rail-footer">
+        <button class="icon-button rail-button" id="open-settings" title="参数设置">
+          <svg><use href="#icon-settings"></use></svg>
+        </button>
+        <div class="rail-avatar" title="本地工作台">MS</div>
+      </div>
+    </aside>
+
+    <main class="main-shell">
+      <header class="topbar">
+        <div class="title-block">
+          <div class="eyebrow"><span class="pulse-dot"></span> MULTIMODAL LAB</div>
+          <div class="page-title" id="page-title">文本模型体验</div>
+        </div>
+
+        <div class="topbar-actions">
+          <label class="model-picker" for="model-input">
+            <span>当前模型</span>
+            <input id="model-input" list="model-options" spellcheck="false" autocomplete="off">
+            <datalist id="model-options"></datalist>
+            <svg><use href="#icon-chevron"></use></svg>
+          </label>
+          <div class="service-status" id="service-status">
+            <span class="status-light"></span>
+            <span>检查服务中</span>
+          </div>
+          <button class="icon-button mobile-settings" id="toggle-inspector" title="显示参数">
+            <svg><use href="#icon-settings"></use></svg>
+          </button>
+        </div>
+      </header>
+
+      <div class="work-area">
+        <section class="stage">
+          <div class="chat-view view-panel is-visible" id="view-text">
+            <div class="empty-state" id="empty-text">
+              <div class="hero-orbit">
+                <span class="orbit orbit-one"></span>
+                <span class="orbit orbit-two"></span>
+                <span class="orbit-core"><svg><use href="#icon-spark"></use></svg></span>
+              </div>
+              <p class="hero-kicker">TEXT PLAYGROUND</p>
+              <h1>让每个参数，<br><span>都有迹可循。</span></h1>
+              <p class="hero-copy">选择模型，写出系统提示词，在左侧对话中观察参数变化如何影响输出。</p>
+              <div class="suggestion-grid" data-suggestions="text">
+                <button class="suggestion-card" data-prompt="请用费曼学习法解释 Transformer 中的注意力机制，面向没有深度学习基础的大学生。">
+                  <span class="suggestion-icon">01</span>
+                  <strong>概念讲解</strong>
+                  <span>用清晰类比解释复杂概念</span>
+                </button>
+                <button class="suggestion-card" data-prompt="请把下面这段话改写得更专业、简洁，并保留原意：这个方案效果不错，而且做起来也不麻烦。">
+                  <span class="suggestion-icon">02</span>
+                  <strong>文本改写</strong>
+                  <span>比较不同温度下的表达风格</span>
+                </button>
+                <button class="suggestion-card" data-prompt="请写一个 300 字左右的未来校园故事，主题是人类与 AI 共同学习。">
+                  <span class="suggestion-icon">03</span>
+                  <strong>创意生成</strong>
+                  <span>测试温度、种子与惩罚参数</span>
+                </button>
+              </div>
+            </div>
+            <div class="message-list" id="messages-text" role="log" aria-live="polite"></div>
+          </div>
+
+          <div class="chat-view view-panel" id="view-vision">
+            <div class="empty-state" id="empty-vision">
+              <div class="hero-orbit vision-orbit">
+                <span class="orbit orbit-one"></span>
+                <span class="orbit orbit-two"></span>
+                <span class="orbit-core"><svg><use href="#icon-eye"></use></svg></span>
+              </div>
+              <p class="hero-kicker">VISION PLAYGROUND</p>
+              <h1>上传图像，<br><span>让模型看见细节。</span></h1>
+              <p class="hero-copy">图片先安全进入 OSS，再把短期访问 URL 交给 Qwen-VL，本地路径不会直接暴露给云端。</p>
+              <div class="vision-drop-card" id="vision-empty-upload" tabindex="0" role="button">
+                <span class="drop-icon"><svg><use href="#icon-upload"></use></svg></span>
+                <div><strong>拖入一张图片</strong><span>或点击选择 PNG、JPG、WEBP</span></div>
+                <span class="drop-action">选择图片</span>
+              </div>
+              <div class="pipeline-strip">
+                <span>本地文件</span><i></i><span>服务端签名</span><i></i><span>OSS</span><i></i><span>Qwen-VL</span>
+              </div>
+            </div>
+            <div class="message-list" id="messages-vision" role="log" aria-live="polite"></div>
+          </div>
+
+          <div class="chat-view view-panel" id="view-omni">
+            <div class="empty-state" id="empty-omni">
+              <div class="hero-orbit omni-orbit">
+                <span class="orbit orbit-one"></span>
+                <span class="orbit orbit-two"></span>
+                <span class="orbit-core"><svg><use href="#icon-omni"></use></svg></span>
+              </div>
+              <p class="hero-kicker">OMNI PLAYGROUND</p>
+              <h1>文字、图像、声音，<br><span>在同一个上下文里。</span></h1>
+              <p class="hero-copy">添加图片、音频或视频附件，统一经 OSS 进入全模态模型。模型名称可随账号权限自由替换。</p>
+              <div class="modality-row">
+                <div class="modality-pill"><svg><use href="#icon-text"></use></svg><span>文本</span></div>
+                <span class="modality-plus">+</span>
+                <div class="modality-pill"><svg><use href="#icon-eye"></use></svg><span>图像</span></div>
+                <span class="modality-plus">+</span>
+                <div class="modality-pill"><svg><use href="#icon-audio"></use></svg><span>音视频</span></div>
+                <span class="modality-equals">=</span>
+                <div class="modality-pill is-highlight"><svg><use href="#icon-spark"></use></svg><span>Omni</span></div>
+              </div>
+            </div>
+            <div class="message-list" id="messages-omni" role="log" aria-live="polite"></div>
+          </div>
+
+          <div class="voice-view view-panel" id="view-voice">
+            <div class="voice-heading">
+              <div>
+                <p class="hero-kicker">VOICE STUDIO</p>
+                <h1>听得准，也说得自然。</h1>
+                <p>使用讯飞流式听写与在线语音合成，音频不会经过第三方公开中转。</p>
+              </div>
+              <div class="voice-provider-card">
+                <span class="provider-logo">讯</span>
+                <div><strong>讯飞开放平台</strong><span>IAT · Online TTS</span></div>
+                <span class="provider-state" id="xfyun-state">演示模式</span>
+              </div>
+            </div>
+
+            <div class="voice-tabs" role="tablist">
+              <button class="voice-tab is-active" data-voice-tab="asr" role="tab">
+                <span>01</span> 语音识别 <small>ASR</small>
+              </button>
+              <button class="voice-tab" data-voice-tab="tts" role="tab">
+                <span>02</span> 语音合成 <small>TTS</small>
+              </button>
+            </div>
+
+            <section class="voice-panel is-visible" id="voice-panel-asr">
+              <div class="voice-grid">
+                <div class="voice-input-card">
+                  <div class="card-heading">
+                    <div><span class="step-tag">INPUT</span><h2>录制或上传语音</h2></div>
+                    <span class="format-hint">16k · 单声道</span>
+                  </div>
+                  <button class="record-button" id="record-button">
+                    <span class="record-halo"><svg><use href="#icon-mic"></use></svg></span>
+                    <strong id="record-label">点击开始录音</strong>
+                    <span id="record-subtitle">最长 60 秒 · 请允许麦克风权限</span>
+                  </button>
+                  <div class="voice-divider"><span>或者</span></div>
+                  <button class="upload-voice-card" id="asr-upload-button">
+                    <svg><use href="#icon-upload"></use></svg>
+                    <span><strong id="asr-file-name">上传音频文件</strong><small>WAV、MP3、M4A、WEBM</small></span>
+                  </button>
+                  <button class="primary-action" id="start-asr" disabled>
+                    <span>开始识别</span><svg><use href="#icon-arrow-up"></use></svg>
+                  </button>
+                </div>
+
+                <div class="voice-output-card">
+                  <div class="card-heading">
+                    <div><span class="step-tag">TRANSCRIPT</span><h2>识别文本</h2></div>
+                    <span class="output-state" id="asr-state">等待音频</span>
+                  </div>
+                  <div class="wave-visual" id="asr-wave" aria-hidden="true"></div>
+                  <textarea id="asr-transcript" placeholder="识别结果会出现在这里，也可以直接编辑后发送给文本模型。"></textarea>
+                  <div class="voice-output-actions">
+                    <span id="asr-meta">讯飞流式听写</span>
+                    <button class="secondary-action" id="asr-to-chat">带到文本对话 <svg><use href="#icon-arrow-up"></use></svg></button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section class="voice-panel" id="voice-panel-tts">
+              <div class="voice-grid">
+                <div class="voice-input-card tts-copy-card">
+                  <div class="card-heading">
+                    <div><span class="step-tag">SCRIPT</span><h2>输入播报文本</h2></div>
+                    <span class="char-count"><span id="tts-count">0</span>/2000</span>
+                  </div>
+                  <textarea id="tts-text" maxlength="2000" placeholder="输入需要合成的文本。例如：欢迎来到 Mosaic 多模态实验台。">欢迎来到 Mosaic 多模态实验台。在这里，文本、声音和视觉模型共享同一个调试空间。</textarea>
+                  <div class="tts-options">
+                    <label class="inline-field">
+                      <span>语速</span>
+                      <input type="range" id="tts-speed" min="0" max="100" value="50">
+                      <output id="tts-speed-value">50</output>
+                    </label>
+                    <label class="inline-field">
+                      <span>音量</span>
+                      <input type="range" id="tts-volume" min="0" max="100" value="60">
+                      <output id="tts-volume-value">60</output>
+                    </label>
+                    <label class="inline-field">
+                      <span>音调</span>
+                      <input type="range" id="tts-pitch" min="0" max="100" value="50">
+                      <output id="tts-pitch-value">50</output>
+                    </label>
+                  </div>
+                  <button class="primary-action" id="synthesize-button">
+                    <span>生成语音</span><svg><use href="#icon-spark"></use></svg>
+                  </button>
+                </div>
+
+                <div class="voice-output-card">
+                  <div class="card-heading">
+                    <div><span class="step-tag">VOICE LIBRARY</span><h2>选择音色</h2></div>
+                    <a class="text-link" href="https://console.xfyun.cn/services/tts" target="_blank" rel="noreferrer">讯飞音色库 ↗</a>
+                  </div>
+                  <div class="voice-library" id="voice-library">
+                    <button class="voice-option is-selected" data-voice="xiaoyan" data-name="小燕">
+                      <span class="voice-avatar">燕</span><span><strong>小燕</strong><small>亲和女声</small></span><i></i>
+                    </button>
+                    <button class="voice-option" data-voice="aisjiuxu" data-name="许久">
+                      <span class="voice-avatar">久</span><span><strong>许久</strong><small>沉稳男声</small></span><i></i>
+                    </button>
+                    <button class="voice-option" data-voice="aisxping" data-name="小萍">
+                      <span class="voice-avatar">萍</span><span><strong>小萍</strong><small>温柔女声</small></span><i></i>
+                    </button>
+                    <button class="voice-option" data-voice="aisbabyxu" data-name="小新">
+                      <span class="voice-avatar">新</span><span><strong>小新</strong><small>童声</small></span><i></i>
+                    </button>
+                  </div>
+                  <label class="custom-voice-field">
+                    <span>自定义音色 ID</span>
+                    <input id="custom-voice" placeholder="填写讯飞控制台已开通的 vcn">
+                  </label>
+                  <div class="audio-result" id="tts-result">
+                    <div class="audio-result-icon"><svg><use href="#icon-audio"></use></svg></div>
+                    <div class="audio-result-copy">
+                      <strong id="tts-result-title">尚未生成</strong>
+                      <span id="tts-result-subtitle">合成后可在线播放并下载 WAV</span>
+                    </div>
+                    <audio id="tts-audio" controls hidden></audio>
+                    <a class="icon-button download-audio" id="download-tts" hidden title="下载 WAV">
+                      <svg><use href="#icon-download"></use></svg>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
+        </section>
+
+        <aside class="inspector" id="inspector">
+          <div class="inspector-top">
+            <div>
+              <span class="eyebrow">MODEL CONFIG</span>
+              <h2>体验参数</h2>
+            </div>
+            <button class="ghost-button" id="reset-params"><svg><use href="#icon-refresh"></use></svg>重置</button>
+          </div>
+
+          <div class="inspector-scroll">
+            <section class="config-section">
+              <div class="config-label">
+                <label for="system-prompt">系统提示词</label>
+                <span id="prompt-count">0 / 2000</span>
+              </div>
+              <textarea id="system-prompt" maxlength="2000" rows="7"></textarea>
+              <p class="field-help"><svg><use href="#icon-info"></use></svg>系统提示词会作为首条 system 消息发送。</p>
+            </section>
+
+            <section class="config-section">
+              <div class="config-label"><span>采样参数</span><span class="section-code">SAMPLING</span></div>
+
+              <div class="range-field">
+                <div class="range-heading"><label for="temperature">Temperature</label><output id="temperature-value">0.7</output></div>
+                <input type="range" id="temperature" min="0" max="2" step="0.1" value="0.7">
+                <div class="range-labels"><span>更稳定</span><span>更发散</span></div>
+              </div>
+
+              <div class="range-field">
+                <div class="range-heading"><label for="top-p">Top P</label><output id="top-p-value">0.80</output></div>
+                <input type="range" id="top-p" min="0.01" max="1" step="0.01" value="0.8">
+                <div class="range-labels"><span>更聚焦</span><span>更丰富</span></div>
+              </div>
+
+              <div class="number-field">
+                <label for="max-tokens">最大输出 Token</label>
+                <input type="number" id="max-tokens" min="1" max="32768" step="128" value="1024">
+              </div>
+            </section>
+
+            <details class="advanced-config">
+              <summary>
+                <span>高级参数</span>
+                <span class="summary-note">Seed · Penalty</span>
+                <svg><use href="#icon-chevron"></use></svg>
+              </summary>
+              <div class="advanced-body">
+                <div class="dual-field">
+                  <label><span>随机种子</span><input type="number" id="seed" placeholder="自动"></label>
+                  <label class="toggle-field"><span>流式输出</span><input type="checkbox" id="stream-toggle" checked><i></i></label>
+                </div>
+                <div class="range-field compact">
+                  <div class="range-heading"><label for="frequency-penalty">频率惩罚</label><output id="frequency-penalty-value">0</output></div>
+                  <input type="range" id="frequency-penalty" min="-2" max="2" step="0.1" value="0">
+                </div>
+                <div class="range-field compact">
+                  <div class="range-heading"><label for="presence-penalty">存在惩罚</label><output id="presence-penalty-value">0</output></div>
+                  <input type="range" id="presence-penalty" min="-2" max="2" step="0.1" value="0">
+                </div>
+              </div>
+            </details>
+
+            <section class="service-card">
+              <div class="service-card-head">
+                <div class="service-icon"><svg><use href="#icon-database"></use></svg></div>
+                <div><strong>服务连接</strong><span>密钥仅保存在服务端</span></div>
+              </div>
+              <div class="service-list">
+                <div><span><i class="service-dot" data-service="dashscope"></i>百炼模型</span><b id="dashscope-badge">检查中</b></div>
+                <div><span><i class="service-dot" data-service="xfyun"></i>讯飞语音</span><b id="xfyun-badge">检查中</b></div>
+                <div><span><i class="service-dot" data-service="oss"></i>阿里云 OSS</span><b id="oss-badge">检查中</b></div>
+              </div>
+            </section>
+
+            <details class="request-preview">
+              <summary><span>请求预览</span><svg><use href="#icon-chevron"></use></svg></summary>
+              <pre id="request-preview"></pre>
+            </details>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <div class="composer-wrap" id="composer-wrap">
+    <div class="composer">
+      <div class="attachment-strip" id="attachment-strip"></div>
+      <div class="composer-main">
+        <button class="composer-tool" id="attach-button" title="添加附件">
+          <svg><use href="#icon-plus"></use></svg>
+        </button>
+        <textarea id="chat-input" rows="1" placeholder="输入消息，和模型一起探索…"></textarea>
+        <div class="composer-actions">
+          <button class="composer-tool" id="voice-shortcut" title="前往语音识别">
+            <svg><use href="#icon-mic"></use></svg>
+          </button>
+          <button class="send-button" id="send-button" title="发送">
+            <svg><use href="#icon-arrow-up"></use></svg>
+          </button>
+        </div>
+      </div>
+      <div class="composer-foot">
+        <span id="composer-hint">Enter 发送 · Shift + Enter 换行</span>
+        <span id="attachment-note">大文件将经服务端中转至 OSS</span>
+      </div>
+    </div>
+  </div>
+
+  <input type="file" id="file-input" multiple hidden accept="image/*,audio/*,video/*,.pdf,.txt,.md,.csv,.json,.doc,.docx,.ppt,.pptx,.xls,.xlsx">
+  <input type="file" id="asr-file-input" hidden accept="audio/*,video/*">
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
