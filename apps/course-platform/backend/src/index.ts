@@ -460,7 +460,8 @@ app.get("/api/assignments", (req, res) => {
   const db = getDb();
   const account = auth.account;
   const courseId = String(req.query.courseId || "");
-  const courses = visibleCourses(db, account).filter((course) => !courseId || course.id === courseId);
+  const catalog = visibleCourses(db, account);
+  const courses = (account.role === "student" ? catalog.filter((course) => isEnrolled(db, account.id, course.id)) : catalog).filter((course) => !courseId || course.id === courseId);
   const rows = courses.flatMap((course) =>
     course.assignments.map((assignment) => {
       const submissions = db.submissions.filter((item) => item.assignmentId === assignment.id);
