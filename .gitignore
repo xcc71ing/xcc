@@ -9,3 +9,4 @@ work/
 .DS_Store
 **/data/*.json
 
+logs-*.txt

@@ -3,7 +3,7 @@
 @tailwind utilities;
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 }
 
 * {
@@ -17,11 +17,11 @@ body {
 }
 
 body {
-  color: #f3f5f9;
-  background:
-    radial-gradient(circle at 68% 0%, rgba(247, 144, 9, 0.1), transparent 25%),
-    #0b1220;
-  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #101828;
+  background: #f4f6fb;
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
 }
 
 button,
@@ -29,34 +29,85 @@ input,
 textarea,
 select {
   font: inherit;
+  color: inherit;
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-thumb {
   border-radius: 99px;
-  background: #344054;
+  background: #cdd5e2;
 }
 
-.arena-grid {
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-grid {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
-  background-size: 34px 34px;
+    linear-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-.glow-card {
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05), 0 22px 50px rgba(0, 0, 0, 0.25);
+.card-shadow {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
 }
 
-.is-embedded .module-header {
+.drawer-shadow {
+  box-shadow: -24px 0 60px rgba(16, 24, 40, 0.18);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.28s ease-out both;
+}
+
+@keyframes slide-left {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-left {
+  animation: slide-left 0.24s ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out both;
+}
+
+.is-embedded .app-sidebar {
   display: none;
 }
 
-.is-embedded .module-content {
-  min-height: 100vh;
+.is-embedded .app-main {
+  margin-left: 0;
 }
-

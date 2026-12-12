@@ -17,11 +17,11 @@ body {
 }
 
 body {
-  color: #17352e;
-  background:
-    radial-gradient(circle at 75% 0%, rgba(214, 238, 226, 0.8), transparent 25%),
-    #f7f4ed;
-  font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  color: #101828;
+  background: #f4f6fb;
+  font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
 }
 
 button,
@@ -29,30 +29,85 @@ input,
 textarea,
 select {
   font: inherit;
+  color: inherit;
 }
 
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-thumb {
   border-radius: 99px;
-  background: #cbd9d3;
+  background: #cdd5e2;
 }
 
-.paper-grid {
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.app-grid {
   background-image:
-    linear-gradient(rgba(44, 138, 108, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(44, 138, 108, 0.035) 1px, transparent 1px);
-  background-size: 26px 26px;
+    linear-gradient(rgba(37, 99, 235, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(37, 99, 235, 0.03) 1px, transparent 1px);
+  background-size: 28px 28px;
 }
 
-.is-embedded .module-header {
+.card-shadow {
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+.drawer-shadow {
+  box-shadow: -24px 0 60px rgba(16, 24, 40, 0.18);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fade-up 0.28s ease-out both;
+}
+
+@keyframes slide-left {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-left {
+  animation: slide-left 0.24s ease-out both;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 0.2s ease-out both;
+}
+
+.is-embedded .app-sidebar {
   display: none;
 }
 
-.is-embedded .module-content {
-  min-height: 100vh;
+.is-embedded .app-main {
+  margin-left: 0;
 }
-
