@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { api, ApiError } from "./api";
 import type { Permission, SessionUser } from "./types";
@@ -33,6 +34,11 @@ export function SessionProvider({ children }: { children: ReactNode }) {
   const [permissions, setPermissions] = useState<Permission[]>([]);
   const [token, setToken] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!loading && !user && !window.location.pathname.startsWith("/login")) router.replace("/login");
+  }, [loading, user, router]);
 
   const loadSession = useCallback(async (nextToken: string | null) => {
     if (!nextToken) {
@@ -112,3 +118,4 @@ export function SessionProvider({ children }: { children: ReactNode }) {
 export function useSession() {
   return useContext(SessionContext);
 }
+
